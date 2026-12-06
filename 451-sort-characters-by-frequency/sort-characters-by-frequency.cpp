@@ -1,21 +1,26 @@
 class Solution {
 public:
     string frequencySort(string s) {
-        unordered_map<char, int> mp;
-        for (char ch : s) {
-            mp[ch]++;
+        string ans;
+        vector<int> A(75, 0);
+
+        for (int i = 0; i < s.size(); i++) {
+            A[s[i] - '0']++;
         }
 
-        vector<vector<char>> bucket(s.size() + 1);
-        for (auto& p : mp) {
-            bucket[p.second].push_back(p.first);
-        }
-        string ans = "";
-        for (int i = s.size(); i >= 1; i--) {
-            for (char c : bucket[i]) {
-                ans += string(i, c);
+        while (ans.size() < s.size()) {
+            int maxidx = -1;
+
+            for (int i = 0; i < 75; i++) {
+                if (A[i] > 0 && (maxidx == -1 || A[i] > A[maxidx])) {
+                    maxidx = i;
+                }
             }
+
+            ans.append(A[maxidx], maxidx + '0');
+            A[maxidx] = 0;
         }
+
         return ans;
     }
 };
