@@ -4,7 +4,8 @@ public:
         if (s.size() != t.size())
             return false;
         unordered_map<char, char> m1, m2;
-        for (int i = 0; i < s.size(); i++) {
+        int n=s.size();
+        for (int i = 0; i < n; i++) {
             if (m1.contains(s[i]) && m1[s[i]] != t[i])
                 return false;
             if (m2.contains(t[i]) && m2[t[i]] != s[i])
