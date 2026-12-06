@@ -8,6 +8,7 @@ public:
                 break;
             }
         }
-        return end==-1? "":s.substr(0,end+1);
+        if(end==-1) return "";
+        return s.substr(0,end+1);
     }
 };
