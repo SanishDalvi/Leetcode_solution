@@ -8,8 +8,7 @@ public:
         for (int right = 0; right < nums.size(); right++) {
             sum += nums[right];
             while (1LL * nums[right] * (right - left + 1) - sum > k) {
-                sum -= nums[left];
-                left++;
+                sum -= nums[left++];
             }
             ans = max(ans, right - left + 1);
         }
