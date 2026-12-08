@@ -1,18 +1,26 @@
 class Solution {
 public:
-    vector<string> generateParenthesis(int n) {
-        vector<vector<string>> dp(n + 1);
-        dp[0] = {""};
-        for (int j = 1; j <= n; j++) {
-            for (int i = 0; i < j; i++) {
-                for (string a : dp[i]) {
-                    for (string b : dp[j - 1 - i]) {
-                        string result = '(' + a + ')' + b;
-                        dp[j].push_back(result);
-                    }
-                }
-            }
+    void dfs(int open, int close, string& curr, vector<string>& ans, int n) {
+        if (open == n && close == n) {
+            ans.push_back(curr);
+            return;
         }
-        return dp[n];
+        if (open < n) {
+            curr.push_back('(');
+            dfs(open + 1, close, curr, ans, n);
+            curr.pop_back();
+        }
+        if (close < open) {
+            curr.push_back(')');
+            dfs(open, close + 1, curr, ans, n);
+            curr.pop_back();
+        }
+    }
+
+    vector<string> generateParenthesis(int n) {
+        vector<string> ans;
+        string curr = "";
+        dfs(0, 0, curr, ans, n);
+        return ans;
     }
 };
