@@ -2,16 +2,14 @@ class Solution {
 public:
     vector<int> arrayChange(vector<int>& nums,
                             vector<vector<int>>& operations) {
-        unordered_map<int, int> mp;
-        mp.reserve(nums.size() + operations.size());
-        for (int i = 0; i < nums.size(); i++) {
-            mp[nums[i]] = i;
+        const int n = nums.size();
+        static int pos[1000001];
+        for (int i = 0; i < n; i++) {
+            pos[nums[i]] = i;
         }
-        for (const auto& p : operations) {
-            int idx = mp[p[0]];
-            nums[idx] = p[1];
-            mp.erase(p[0]);
-            mp[p[1]] = idx;
+        for (const auto& op : operations) {
+            nums[pos[op[0]]] = op[1];
+            pos[op[1]] = pos[op[0]];
         }
         return nums;
     }
