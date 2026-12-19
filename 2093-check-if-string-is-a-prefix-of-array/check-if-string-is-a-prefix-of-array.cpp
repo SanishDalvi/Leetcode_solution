@@ -2,8 +2,9 @@ class Solution {
 public:
     bool isPrefixString(string s, vector<string>& words) {
         string check = "";
-        for (string ch : words) {
-            check += ch;
+        int n=words.size();
+        for (int i=0;i<n;++i) {
+            check += words[i];
             if (check == s) {
                 return true;
             }
